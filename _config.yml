@@ -18,3 +18,4 @@ permalink: /blog/:year/:month/:day/:title/
 exclude:
   - README.md
   - "*.tmp"
+  - tools/
