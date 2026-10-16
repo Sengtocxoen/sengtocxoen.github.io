@@ -780,6 +780,40 @@
         </div>
       </div>
 
+      <div style="margin-top:18px; margin-bottom:12px;">
+        <div class="skill-group-title" style="color:var(--accent);">Reported Upstream &mdash; No Advisory Issued</div>
+      </div>
+
+      <div class="bb-finding-card" style="border-style:dashed;">
+        <div class="bb-finding-header">
+          <span class="bb-finding-title"><code style="font-family:'Fira Code',monospace;">fast-json-stringify</code>: Code Injection via Crafted JSON-Schema Property Name</span>
+          <span class="bb-severity sev-med">Reporter-rated Critical</span>
+        </div>
+        <div class="bb-finding-desc">
+          Reported a <strong>code injection</strong> flaw in <strong>fast-json-stringify</strong>, the serializer behind Fastify&rsquo;s response path (~18M weekly npm downloads). Property names taken from a JSON schema were emitted into the generated serializer source without neutralisation, so a schema reachable from untrusted input could run <strong>attacker-controlled JavaScript</strong> in the host process. Submitted with a working proof of concept against &le; 7.0.0. Fastify&rsquo;s threat model treats schemas as trusted input, so the advisory was not accepted; the property-name escaping was nonetheless corrected upstream in 7.1.0.
+        </div>
+        <div class="bb-advisory-meta">
+          <span>CWE-94 &middot; reporter-assigned CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</span>
+          <span>Reported by: @Sengtocxoen</span>
+          <span>GHSA-53gv-7qq4-479x &middot; draft closed, not accepted &middot; root cause fixed in 7.1.0 (PR #882)</span>
+        </div>
+      </div>
+
+      <div class="bb-finding-card" style="border-style:dashed;">
+        <div class="bb-finding-header">
+          <span class="bb-finding-title"><code style="font-family:'Fira Code',monospace;">probe-image-size</code>: Server-Side Request Forgery</span>
+          <span class="bb-severity sev-med">Reporter-rated Critical</span>
+        </div>
+        <div class="bb-finding-desc">
+          Reported a <strong>server-side request forgery</strong> in <strong>probe-image-size</strong> (~7M weekly npm downloads), a library whose documented entry point fetches a caller-supplied image URL. The fetch applied no containment against internal network destinations. Submitted with a working proof of concept. The maintainers did not accept the advisory. Details held back, as no fixed release has shipped.
+        </div>
+        <div class="bb-advisory-meta">
+          <span>CWE-918 &middot; reporter-assigned CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:N</span>
+          <span>Reported by: @Sengtocxoen</span>
+          <span>GHSA-gc2x-5cpm-r48f &middot; draft closed, not accepted</span>
+        </div>
+      </div>
+
       <div class="bb-finding-card" style="border-style:dashed;">
         <div class="bb-finding-header">
           <span class="bb-finding-title">Additional advisories in disclosure pipeline</span>
