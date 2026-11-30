@@ -8,7 +8,7 @@
   <meta name="author" content="Nguyen Huu Minh Sang">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Nguyen Huu Minh Sang – Cloud Security Engineer">
-  <meta property="og:description" content="Cloud Security Engineer specializing in AWS security, SOC/SIEM operations, and web application penetration testing. Active HackerOne bug bounty researcher.">
+  <meta property="og:description" content="Cloud Security Engineer specializing in AWS security, SOC/SIEM operations, and web application penetration testing. Active HackerOne bug bounty researcher, credited on 7 published GitHub Security Advisories.">
   <meta property="og:url" content="https://sengtocxoen.github.io">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Nguyen Huu Minh Sang – Cloud Security Engineer">
@@ -277,6 +277,9 @@
       text-transform: uppercase;
       border-radius: 4px;
       padding: 2px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-left: 12px;
     }
     .sev-high { background: rgba(239,68,68,.15); color: #f87171; border: 1px solid rgba(239,68,68,.35); }
     .sev-med { background: rgba(234,179,8,.15); color: #eab308; border: 1px solid rgba(234,179,8,.3); }
@@ -461,6 +464,10 @@
       }
 
       .no-print { display: none !important; }
+      /* Kept on the web page, dropped from the PDF to hold it at 2 pages:
+         reports with no advisory, the embargo placeholder, and tag rows that
+         repeat Technical Skills. */
+      .print-hide, .exp-card .skill-tags, .proj-tech { display: none !important; }
       .page { box-shadow: none; max-width: 100%; padding: 0; margin: 0; width: 100%; border-radius: 0; background: #fff; }
       a { color: inherit; text-decoration: none; }
 
@@ -620,7 +627,7 @@
 
   <!-- ══ SUMMARY ═════════════════════════════════════════ -->
   <div class="summary">
-    Cloud Security Engineer with <strong>3+ years of professional experience</strong> at Vietnam's leading FinTech (VNPAY) and a US-based SaaS company (Resola INC), specializing in <strong>AWS security architecture</strong>, <strong>SOC/SIEM operations</strong>, and <strong>web application penetration testing</strong>. Active bug bounty hunter on HackerOne with rewarded findings in enterprise platforms. Passionate about automating security workflows and building AI-augmented security tooling.
+    Cloud Security Engineer with <strong>3+ years of professional experience</strong> at Vietnam's leading FinTech (VNPAY) and a US-based SaaS company (Resola INC), specializing in <strong>AWS security architecture</strong>, <strong>SOC/SIEM operations</strong>, and <strong>web application penetration testing</strong>. Active bug bounty hunter on HackerOne with rewarded findings in enterprise platforms, and credited reporter on <strong>7 published GitHub Security Advisories</strong> across Go, Java, Python and Node.js libraries. Passionate about automating security workflows and building AI-augmented security tooling.
   </div>
 
   <main>
@@ -730,6 +737,58 @@
 
       <div class="bb-finding-card">
         <div class="bb-finding-header">
+          <span class="bb-finding-title">GHSA-cm9c-pwrh-w5r8 &mdash; <code style="font-family:'Fira Code',monospace;">go-ytdlp</code>: Argument Injection to Remote Code Execution</span>
+          <span class="bb-severity sev-high">RCE</span>
+        </div>
+        <div class="bb-finding-desc">
+          Discovered and responsibly disclosed an <strong>option injection</strong> in <strong>go-ytdlp</strong>, the Go wrapper for yt-dlp. <code style="font-family:'Fira Code',monospace;">Command.Run</code>, <code style="font-family:'Fira Code',monospace;">BuildCommand</code> and <code style="font-family:'Fira Code',monospace;">ExtractInfo</code> appended caller-supplied URLs after the flag arguments with no <code style="font-family:'Fira Code',monospace;">--</code> separator, so a "URL" starting with <code style="font-family:'Fira Code',monospace;">-</code> was parsed as a yt-dlp option. Through <code style="font-family:'Fira Code',monospace;">--exec</code> or <code style="font-family:'Fira Code',monospace;">--config-locations</code> this gives <strong>command execution on the host</strong> of any service that downloads user-submitted URLs. Submitted an offline working PoC; fixed in v1.6.0, which always passes URLs after <code style="font-family:'Fira Code',monospace;">--</code>.
+        </div>
+        <div class="bb-advisory-meta">
+          <span>CWE-88</span>
+          <span>Credited: @Sengtocxoen (reporter)</span>
+          <span>Published: Nov 29, 2026</span>
+          <span>Patched: v1.6.0 (affects &le; v1.5.7)</span>
+          <a href="https://github.com/lrstanley/go-ytdlp/security/advisories/GHSA-cm9c-pwrh-w5r8" target="_blank">&#8599; View advisory</a>
+        </div>
+      </div>
+
+      <div class="bb-finding-card">
+        <div class="bb-finding-header">
+          <span class="bb-finding-title">GHSA-4j9g-87mf-rj2g / GHSA-4wmw-3q4r-jq9c &mdash; <code style="font-family:'Fira Code',monospace;">python-ipware</code> &amp; <code style="font-family:'Fira Code',monospace;">django-ipware</code>: Client IP Spoofing</span>
+          <span class="bb-severity sev-high">IP Spoofing</span>
+        </div>
+        <div class="bb-finding-desc">
+          Discovered and responsibly disclosed a <strong>trusted-proxy bypass</strong> in <strong>python-ipware</strong>, the client-IP resolver used by Flask/FastAPI apps and by <strong>django-ipware</strong>. An unclosed double quote in <code style="font-family:'Fira Code',monospace;">X-Forwarded-For</code> made the RFC 7239 quote-aware splitter swallow every hop the trusted proxies appended; those tokens were then silently dropped, so <code style="font-family:'Fira Code',monospace;">proxy_count</code>/<code style="font-family:'Fira Code',monospace;">proxy_list</code> counted in from the right of an attacker-written chain and returned an <strong>attacker-chosen IP with <code style="font-family:'Fira Code',monospace;">trusted_route=True</code></strong>, defeating rate limits, IP allow-lists and audit logs. Confirmed and fixed within hours of the report.
+        </div>
+        <div class="bb-advisory-meta">
+          <span>CWE-290</span>
+          <span>Credited: @Sengtocxoen (reporter)</span>
+          <span>Published: Nov 29, 2026</span>
+          <span>Patched: python-ipware 5.0.0 / django-ipware 9.0.0 (affects python-ipware 4.1.0&ndash;4.1.1)</span>
+          <a href="https://github.com/un33k/python-ipware/security/advisories/GHSA-4j9g-87mf-rj2g" target="_blank">&#8599; python-ipware</a>
+          <a href="https://github.com/un33k/django-ipware/security/advisories/GHSA-4wmw-3q4r-jq9c" target="_blank">&#8599; django-ipware</a>
+        </div>
+      </div>
+
+      <div class="bb-finding-card">
+        <div class="bb-finding-header">
+          <span class="bb-finding-title">GHSA-xxg5-xr8f-5hx7 &mdash; <code style="font-family:'Fira Code',monospace;">Querydsl</code>: Incomplete Fix for CVE-2024-49203 (HQL/SQL Injection)</span>
+          <span class="bb-severity sev-high">SQL Injection</span>
+        </div>
+        <div class="bb-finding-desc">
+          Showed that the fix for <strong>CVE-2024-49203</strong> in <strong>Querydsl</strong> (Java type-safe query builder for JPA/Hibernate and SQL) was a whitespace-only blocklist in <code style="font-family:'Fira Code',monospace;">PathBuilderValidator.DEFAULT</code>. Whitespace-free payloads (<code style="font-family:'Fira Code',monospace;">/**/</code> comments, parentheses, Unicode spaces) passed the check and reached <code style="font-family:'Fira Code',monospace;">ORDER BY</code> unquoted, giving <strong>blind cross-table data extraction</strong> through any dynamic-sort parameter; a second sink in querydsl-sql allowed breaking out of the quoted identifier with an embedded <code style="font-family:'Fira Code',monospace;">"</code>. Fixed by replacing the blocklist with a strict Java-identifier allowlist.
+        </div>
+        <div class="bb-advisory-meta">
+          <span>CWE-89 &middot; CWE-184</span>
+          <span>Credited: @Sengtocxoen (reporter; also reported independently by others)</span>
+          <span>Published: Nov 26, 2026</span>
+          <span>Patched: querydsl-core 5.6.3 / 6.12.2 / 7.8.1</span>
+          <a href="https://github.com/OpenFeign/querydsl/security/advisories/GHSA-xxg5-xr8f-5hx7" target="_blank">&#8599; View advisory</a>
+        </div>
+      </div>
+
+      <div class="bb-finding-card">
+        <div class="bb-finding-header">
           <span class="bb-finding-title">GHSA-7h52-2rwr-m76r / CVE-2026-92087 &mdash; <code style="font-family:'Fira Code',monospace;">@fastify/auth</code>: Authorization Bypass via Order-Dependent Evaluation</span>
           <span class="bb-severity sev-high">High &middot; CVSS 8.1</span>
         </div>
@@ -780,6 +839,8 @@
         </div>
       </div>
 
+      <!-- Not-accepted reports: shown on the web page, left out of the 2-page PDF -->
+      <div class="print-hide">
       <div style="margin-top:18px; margin-bottom:12px;">
         <div class="skill-group-title" style="color:var(--accent);">Reported Upstream &mdash; No Advisory Issued</div>
       </div>
@@ -814,16 +875,18 @@
         </div>
       </div>
 
-      <div class="bb-finding-card" style="border-style:dashed;">
+      </div>
+
+      <div class="bb-finding-card print-hide" style="border-style:dashed;">
         <div class="bb-finding-header">
           <span class="bb-finding-title">Additional advisories in disclosure pipeline</span>
           <span class="bb-severity sev-med">Pending</span>
         </div>
-        <div class="bb-finding-desc">Further vulnerabilities reported to open-source maintainers — awaiting vendor confirmation and coordinated public disclosure.</div>
-        <div class="bb-pending-note">Under embargo · details published once GHSAs are live</div>
+        <div class="bb-finding-desc">Further vulnerabilities reported to open-source maintainers and vendor security teams, including advisories already accepted by maintainers and awaiting coordinated public disclosure.</div>
+        <div class="bb-pending-note">Under embargo · details published once advisories are live</div>
       </div>
 
-      <div style="margin-top:12px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <div class="print-hide" style="margin-top:12px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
         <a class="bb-profile-link" href="https://hackerone.com/sengtocxoen" target="_blank">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           hackerone.com/sengtocxoen
@@ -831,7 +894,7 @@
         <span style="font-size:.78rem; color:var(--muted);">Signal: 1.67 (63rd percentile) · Impact: 15.00 (76th percentile)</span>
       </div>
 
-      <div style="margin-top:14px;">
+      <div class="print-hide" style="margin-top:14px;">
         <div class="skill-tags">
           <span class="skill-tag">Web App Pentesting</span>
           <span class="skill-tag">API Security</span>
