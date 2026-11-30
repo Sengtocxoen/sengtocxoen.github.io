@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nguyen Huu Minh Sang – Cloud Security Engineer</title>
-  <meta name="description" content="Cloud Security Engineer with 3+ years at VNPAY and Resola INC. Specializing in AWS security architecture, SOC/SIEM operations, and penetration testing.">
+  <meta name="description" content="Cloud Security Engineer with 3+ years at VNPAY and Resola INC. Specializing in AWS security, application security, AI-agent security, SOC/SIEM operations, and penetration testing.">
   <meta name="author" content="Nguyen Huu Minh Sang">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Nguyen Huu Minh Sang – Cloud Security Engineer">
@@ -465,8 +465,8 @@
 
       .no-print { display: none !important; }
       /* Kept on the web page, dropped from the PDF to hold it at 2 pages:
-         reports with no advisory, the embargo placeholder, and tag rows that
-         repeat Technical Skills. */
+         reports with no advisory, the embargo placeholder, the 2024 projects
+         (covered under VNPAY), and tag rows that repeat Technical Skills. */
       .print-hide, .exp-card .skill-tags, .proj-tech { display: none !important; }
       .page { box-shadow: none; max-width: 100%; padding: 0; margin: 0; width: 100%; border-radius: 0; background: #fff; }
       a { color: inherit; text-decoration: none; }
@@ -534,6 +534,7 @@
 
       /* Projects & education pair up two-across */
       .proj-grid, .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; align-items: start; }
+      .proj-grid { grid-template-columns: repeat(3, 1fr); }
       .proj-card { padding: 6px 10px; margin-bottom: 0; background: none; }
       .proj-header { margin-bottom: 3px; gap: 8px; }
       .proj-title { font-size: .84rem; }
@@ -545,7 +546,13 @@
       .edu-desc { font-size: .74rem; margin-top: 2px; }
 
       /* Skills & certs */
-      .skills-cols { grid-template-columns: repeat(4, 1fr); gap: 4px 12px; }
+      /* Skills print as one compact text row per group */
+      .skills-cols { display: block; }
+      .skills-cols .skill-group { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+      .skills-cols .skill-group-title { flex: 0 0 136px; margin: 0; white-space: nowrap; }
+      .skills-cols .skill-tags { display: block; line-height: 1.35; }
+      .skills-cols .skill-tag { display: inline; background: none; border: none; padding: 0; font-family: 'Inter', sans-serif; font-size: .76rem; color: var(--text); }
+      .skills-cols .skill-tag + .skill-tag::before { content: " \00B7  "; color: var(--muted); }
       .skill-group-title { margin-bottom: 3px; font-size: .71rem; letter-spacing: .9px; }
       .cert-list { display: block; column-count: 2; column-gap: 18px; }
       .cert-list li { font-size: .78rem; gap: 7px; margin-bottom: 3px; }
@@ -577,7 +584,7 @@
     <div class="header-grid">
       <div>
         <h1>Nguyen Huu Minh Sang</h1>
-        <span class="title-badge">Cloud Security Engineer · AWS Security · Penetration Testing</span>
+        <span class="title-badge">Cloud Security Engineer · AWS Security · AppSec · Vulnerability Research</span>
 
         <ul class="contact-list">
           <li>
@@ -627,7 +634,7 @@
 
   <!-- ══ SUMMARY ═════════════════════════════════════════ -->
   <div class="summary">
-    Cloud Security Engineer with <strong>3+ years of professional experience</strong> at Vietnam's leading FinTech (VNPAY) and a US-based SaaS company (Resola INC), specializing in <strong>AWS security architecture</strong>, <strong>SOC/SIEM operations</strong>, and <strong>web application penetration testing</strong>. Active bug bounty hunter on HackerOne with rewarded findings in enterprise platforms, and credited reporter on <strong>7 published GitHub Security Advisories</strong> across Go, Java, Python and Node.js libraries. Passionate about automating security workflows and building AI-augmented security tooling.
+    Cloud Security Engineer with <strong>3+ years of professional experience</strong> at Vietnam's leading FinTech (VNPAY) and a US-based SaaS company (Resola INC), specializing in <strong>AWS security</strong>, <strong>application security</strong> (secure code review, SAST, supply chain), <strong>AI-agent / MCP security</strong>, and <strong>web application penetration testing</strong>, with a SOC/SIEM background. Active bug bounty hunter on HackerOne with rewarded findings in enterprise platforms, and credited reporter on <strong>7 published GitHub Security Advisories</strong> across Go, Java, Python and Node.js libraries.
   </div>
 
   <main>
@@ -644,16 +651,15 @@
         </div>
         <div class="exp-role">Cloud Security Engineer</div>
         <ul class="bullets">
-          <li><strong>AWS Security Architecture:</strong> Design and implement secure architectures using VPC, Security Groups, IAM policies, and AWS Organizations across multi-account environments.</li>
-          <li><strong>Cloud Security Monitoring:</strong> Deploy and manage CloudTrail, GuardDuty, Security Hub, and Config; integrate SIEM with cloud-native services for unified visibility.</li>
-          <li><strong>Identity & Access Management:</strong> Implement IAM best practices, RBAC, MFA enforcement, and identity federation; conduct regular access reviews and privilege escalation testing.</li>
-          <li><strong>Compliance & Governance:</strong> Automate compliance checks using Config Rules and Lambda aligned with the CIS AWS Foundations Benchmark.</li>
-          <li><strong>IaC Security:</strong> Review Terraform/CloudFormation templates; implement automated security scanning in CI/CD pipelines using Checkov and TFSec.</li>
-          <li><strong>Container & Serverless Security:</strong> Secure containerized workloads on ECS/EKS and Lambda; enforce image scanning via ECR and runtime policy enforcement.</li>
+          <li><strong>Application Security:</strong> Secure code review and hands-on remediation across 20+ product services (TypeScript/Node.js, Python/Django, Go). Authored fixes that remove <code style="font-family:'Fira Code',monospace;">eval()</code> on request data, allowlist raw-SQL identifiers, make token checks fail closed, verify bot-connector JWTs, and close cross-tenant IDOR and CSRF gaps; reported credentialed-CORS, unsigned-webhook/SSRF and unrestricted-upload issues to owning teams.</li>
+          <li><strong>AI Agent &amp; MCP Security:</strong> Security reviewer for the company&rsquo;s LLM agent platform. Enforced ACLs on shared agents, tasks and attachments; authorization for MCP tool calls and human-approval flows; credential redaction; prototype-pollution hardening; and removed over-permissive settings from AI-assisted CI workflows.</li>
+          <li><strong>Supply Chain &amp; SAST:</strong> Dependency and advisory triage across repositories (Dependabot, npm audit, SonarQube), including advisories Dependabot misses; rolled out a 3-day release cool-down (pnpm <code style="font-family:'Fira Code',monospace;">minimumReleaseAge</code>); moved EOL runtimes to patched Node.js; building Semgrep taint rules for LLM-agent code.</li>
+          <li><strong>AWS Security &amp; Monitoring:</strong> Multi-account VPC, IAM and Organizations; CloudTrail, GuardDuty, Security Hub and Config with auto-remediation via CDK and EventBridge; WAF and ECS log archiving to S3; cdk-nag, ECR scanning and VPC Flow Logs in CDK.</li>
+          <li><strong>Incident Response:</strong> Investigate suspicious console logins and ECS Exec / SSM Session Manager activity from CloudTrail; track critical findings through remediation with the engineering teams.</li>
         </ul>
         <div style="margin-top:10px;">
           <div class="skill-tags">
-            <span class="skill-tag">AWS Security Hub</span><span class="skill-tag">GuardDuty</span><span class="skill-tag">CloudTrail</span><span class="skill-tag">IAM Access Analyzer</span><span class="skill-tag">Macie</span><span class="skill-tag">KMS</span><span class="skill-tag">Secrets Manager</span><span class="skill-tag">Terraform</span><span class="skill-tag">Prowler</span><span class="skill-tag">ScoutSuite</span><span class="skill-tag">Checkov</span>
+            <span class="skill-tag">Secure Code Review</span><span class="skill-tag">Semgrep</span><span class="skill-tag">SonarQube</span><span class="skill-tag">Dependabot</span><span class="skill-tag">MCP</span><span class="skill-tag">AWS CDK</span><span class="skill-tag">Security Hub</span><span class="skill-tag">GuardDuty</span><span class="skill-tag">CloudTrail</span><span class="skill-tag">EventBridge</span><span class="skill-tag">WAF</span><span class="skill-tag">Terraform</span><span class="skill-tag">Prowler</span>
           </div>
         </div>
       </div>
@@ -718,7 +724,7 @@
           <span class="bb-finding-title">Vulnerability Finding #1 – Enjin Platform</span>
           <span class="bb-severity sev-med">Medium</span>
         </div>
-        <div class="bb-finding-desc">Discovered and responsibly disclosed a valid security vulnerability on the Enjin blockchain gaming platform, resulting in a rewarded bug bounty.</div>
+        <div class="bb-finding-desc print-hide">Discovered and responsibly disclosed a valid security vulnerability on the Enjin blockchain gaming platform, resulting in a rewarded bug bounty.</div>
         <div class="bb-reward">💰 Rewarded: $150 · Resolved by program</div>
       </div>
 
@@ -727,7 +733,7 @@
           <span class="bb-finding-title">Vulnerability Finding #2 – Enjin Platform</span>
           <span class="bb-severity sev-low">Low</span>
         </div>
-        <div class="bb-finding-desc">Second distinct vulnerability reported and triaged on the Enjin program with confirmed security impact assessment.</div>
+        <div class="bb-finding-desc print-hide">Second distinct vulnerability reported and triaged on the Enjin program with confirmed security impact assessment.</div>
         <div class="bb-reward">💰 Rewarded: $100 · Resolved by program</div>
       </div>
 
@@ -741,7 +747,7 @@
           <span class="bb-severity sev-high">RCE</span>
         </div>
         <div class="bb-finding-desc">
-          Discovered and responsibly disclosed an <strong>option injection</strong> in <strong>go-ytdlp</strong>, the Go wrapper for yt-dlp. <code style="font-family:'Fira Code',monospace;">Command.Run</code>, <code style="font-family:'Fira Code',monospace;">BuildCommand</code> and <code style="font-family:'Fira Code',monospace;">ExtractInfo</code> appended caller-supplied URLs after the flag arguments with no <code style="font-family:'Fira Code',monospace;">--</code> separator, so a "URL" starting with <code style="font-family:'Fira Code',monospace;">-</code> was parsed as a yt-dlp option. Through <code style="font-family:'Fira Code',monospace;">--exec</code> or <code style="font-family:'Fira Code',monospace;">--config-locations</code> this gives <strong>command execution on the host</strong> of any service that downloads user-submitted URLs. Submitted an offline working PoC; fixed in v1.6.0, which always passes URLs after <code style="font-family:'Fira Code',monospace;">--</code>.
+          Discovered and responsibly disclosed an <strong>option injection</strong> in <strong>go-ytdlp</strong>, the Go wrapper for yt-dlp. <code style="font-family:'Fira Code',monospace;">Run</code>, <code style="font-family:'Fira Code',monospace;">BuildCommand</code> and <code style="font-family:'Fira Code',monospace;">ExtractInfo</code> passed caller-supplied URLs with no <code style="font-family:'Fira Code',monospace;">--</code> separator, so a "URL" starting with <code style="font-family:'Fira Code',monospace;">-</code> became a yt-dlp option; <code style="font-family:'Fira Code',monospace;">--exec</code> or <code style="font-family:'Fira Code',monospace;">--config-locations</code> then gives <strong>command execution</strong> on any service that downloads user-submitted URLs. Submitted a working PoC; fixed in v1.6.0.
         </div>
         <div class="bb-advisory-meta">
           <span>CWE-88</span>
@@ -758,7 +764,7 @@
           <span class="bb-severity sev-high">IP Spoofing</span>
         </div>
         <div class="bb-finding-desc">
-          Discovered and responsibly disclosed a <strong>trusted-proxy bypass</strong> in <strong>python-ipware</strong>, the client-IP resolver used by Flask/FastAPI apps and by <strong>django-ipware</strong>. An unclosed double quote in <code style="font-family:'Fira Code',monospace;">X-Forwarded-For</code> made the RFC 7239 quote-aware splitter swallow every hop the trusted proxies appended; those tokens were then silently dropped, so <code style="font-family:'Fira Code',monospace;">proxy_count</code>/<code style="font-family:'Fira Code',monospace;">proxy_list</code> counted in from the right of an attacker-written chain and returned an <strong>attacker-chosen IP with <code style="font-family:'Fira Code',monospace;">trusted_route=True</code></strong>, defeating rate limits, IP allow-lists and audit logs. Confirmed and fixed within hours of the report.
+          Discovered and responsibly disclosed a <strong>trusted-proxy bypass</strong> in <strong>python-ipware</strong> (also used by <strong>django-ipware</strong>). An unclosed double quote in <code style="font-family:'Fira Code',monospace;">X-Forwarded-For</code> made the quote-aware splitter swallow every hop the trusted proxies appended, so <code style="font-family:'Fira Code',monospace;">proxy_count</code>/<code style="font-family:'Fira Code',monospace;">proxy_list</code> resolved an <strong>attacker-chosen IP with <code style="font-family:'Fira Code',monospace;">trusted_route=True</code></strong>, defeating rate limits, IP allow-lists and audit logs. Fixed within hours of the report.
         </div>
         <div class="bb-advisory-meta">
           <span>CWE-290</span>
@@ -776,7 +782,7 @@
           <span class="bb-severity sev-high">SQL Injection</span>
         </div>
         <div class="bb-finding-desc">
-          Showed that the fix for <strong>CVE-2024-49203</strong> in <strong>Querydsl</strong> (Java type-safe query builder for JPA/Hibernate and SQL) was a whitespace-only blocklist in <code style="font-family:'Fira Code',monospace;">PathBuilderValidator.DEFAULT</code>. Whitespace-free payloads (<code style="font-family:'Fira Code',monospace;">/**/</code> comments, parentheses, Unicode spaces) passed the check and reached <code style="font-family:'Fira Code',monospace;">ORDER BY</code> unquoted, giving <strong>blind cross-table data extraction</strong> through any dynamic-sort parameter; a second sink in querydsl-sql allowed breaking out of the quoted identifier with an embedded <code style="font-family:'Fira Code',monospace;">"</code>. Fixed by replacing the blocklist with a strict Java-identifier allowlist.
+          Showed that the fix for <strong>CVE-2024-49203</strong> in <strong>Querydsl</strong> (Java query builder for JPA/Hibernate and SQL) was a whitespace-only blocklist. Whitespace-free payloads (<code style="font-family:'Fira Code',monospace;">/**/</code> comments, parentheses, Unicode spaces) still reached <code style="font-family:'Fira Code',monospace;">ORDER BY</code>, giving <strong>blind cross-table data extraction</strong> through any dynamic-sort parameter, plus a quoted-identifier break-out in querydsl-sql. Fixed by replacing the blocklist with a strict identifier allowlist.
         </div>
         <div class="bb-advisory-meta">
           <span>CWE-89 &middot; CWE-184</span>
@@ -875,6 +881,21 @@
         </div>
       </div>
 
+      <div class="bb-finding-card" style="border-style:dashed;">
+        <div class="bb-finding-header">
+          <span class="bb-finding-title">Dart SDK: Windows <code style="font-family:'Fira Code',monospace;">cmd.exe</code> Argument Injection in <code style="font-family:'Fira Code',monospace;">Process.run(runInShell: true)</code></span>
+          <span class="bb-severity sev-med">Reported</span>
+        </div>
+        <div class="bb-finding-desc">
+          Reported through Google&rsquo;s issue tracker that arguments passed with <code style="font-family:'Fira Code',monospace;">runInShell: true</code> on Windows reached <code style="font-family:'Fira Code',monospace;">cmd.exe</code> without escaping its metacharacters, so caller-supplied arguments could chain extra commands. Submitted a patch (dart-lang/sdk#63531); the Dart team closed it in favour of applying a more robust escaping scheme of their own.
+        </div>
+        <div class="bb-advisory-meta">
+          <span>CWE-78 / CWE-88</span>
+          <span>Reported by: @Sengtocxoen</span>
+          <span>Google issue 514699823 &middot; PR closed in favour of maintainer fix</span>
+        </div>
+      </div>
+
       </div>
 
       <div class="bb-finding-card print-hide" style="border-style:dashed;">
@@ -915,6 +936,19 @@
 
       <div class="proj-card">
         <div class="proj-header">
+          <span class="proj-title">Multi-Agent Bug Bounty Pipeline</span>
+          <span class="proj-year">2026</span>
+        </div>
+        <div class="proj-desc">
+          Designing and building an agentic bug bounty pipeline on the <strong>Claude Agent SDK</strong> (Kali Linux): a supervisor drives recon &rarr; discovery &rarr; scanning &rarr; triage, then stops at a <strong>human approval gate</strong> before exploitation and reporting. Python controls the stage sequence; results flow to Slack and a Notion vulnerability database.
+        </div>
+        <div class="proj-tech">
+          <span class="tech-tag">Claude Agent SDK</span><span class="tech-tag">Python</span><span class="tech-tag">Kali Linux</span><span class="tech-tag">Slack</span><span class="tech-tag">Notion</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-header">
           <span class="proj-title">SAST MCP – AI-Powered Security Automation Platform</span>
           <span class="proj-year">2025</span>
         </div>
@@ -942,7 +976,7 @@
         </div>
       </div>
 
-      <div class="proj-card">
+      <div class="proj-card print-hide">
         <div class="proj-header">
           <span class="proj-title">Automated Threat Detection Platform</span>
           <span class="proj-year">2024</span>
@@ -955,7 +989,7 @@
         </div>
       </div>
 
-      <div class="proj-card">
+      <div class="proj-card print-hide">
         <div class="proj-header">
           <span class="proj-title">Cloud SIEM Integration & Automation</span>
           <span class="proj-year">2024</span>
@@ -978,25 +1012,37 @@
         <div class="skill-group">
           <div class="skill-group-title">Cloud Security (AWS)</div>
           <div class="skill-tags">
-            <span class="skill-tag">IAM</span><span class="skill-tag">VPC</span><span class="skill-tag">GuardDuty</span><span class="skill-tag">Security Hub</span><span class="skill-tag">CloudTrail</span><span class="skill-tag">Config</span><span class="skill-tag">Macie</span><span class="skill-tag">KMS</span><span class="skill-tag">WAF</span><span class="skill-tag">Terraform</span><span class="skill-tag">CloudFormation</span><span class="skill-tag">Prowler</span><span class="skill-tag">ScoutSuite</span><span class="skill-tag">Checkov</span><span class="skill-tag">TFSec</span>
+            <span class="skill-tag">IAM</span><span class="skill-tag">VPC</span><span class="skill-tag">Organizations</span><span class="skill-tag">GuardDuty</span><span class="skill-tag">Security Hub</span><span class="skill-tag">CloudTrail</span><span class="skill-tag">Config</span><span class="skill-tag">EventBridge</span><span class="skill-tag">WAF</span><span class="skill-tag">KMS</span><span class="skill-tag">Macie</span><span class="skill-tag">ECR / ECS / Lambda</span><span class="skill-tag">AWS CDK</span><span class="skill-tag">cdk-nag</span><span class="skill-tag">Terraform</span><span class="skill-tag">CloudFormation</span><span class="skill-tag">Prowler</span><span class="skill-tag">ScoutSuite</span><span class="skill-tag">Checkov</span><span class="skill-tag">TFSec</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Application Security</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Secure Code Review</span><span class="skill-tag">Semgrep</span><span class="skill-tag">SonarQube</span><span class="skill-tag">Taint analysis</span><span class="skill-tag">Dependabot / npm audit</span><span class="skill-tag">Trivy</span><span class="skill-tag">Gitleaks</span><span class="skill-tag">TruffleHog</span><span class="skill-tag">Supply-chain hardening</span><span class="skill-tag">OWASP Top 10 / API Top 10</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">AI &amp; Agent Security</div>
+          <div class="skill-tags">
+            <span class="skill-tag">MCP servers</span><span class="skill-tag">Tool authorization</span><span class="skill-tag">Prompt injection</span><span class="skill-tag">Agent sandbox egress</span><span class="skill-tag">Claude Agent SDK</span>
           </div>
         </div>
         <div class="skill-group">
           <div class="skill-group-title">Penetration Testing</div>
           <div class="skill-tags">
-            <span class="skill-tag">Burpsuite</span><span class="skill-tag">OWASP ZAP</span><span class="skill-tag">Metasploit</span><span class="skill-tag">Nmap</span><span class="skill-tag">Dirsearch</span><span class="skill-tag">Gobuster</span><span class="skill-tag">SQLmap</span><span class="skill-tag">XSStrike</span><span class="skill-tag">Nuclei</span><span class="skill-tag">Subfinder</span>
+            <span class="skill-tag">Burp Suite Pro</span><span class="skill-tag">OWASP ZAP</span><span class="skill-tag">Metasploit</span><span class="skill-tag">Nmap</span><span class="skill-tag">Nuclei</span><span class="skill-tag">Subfinder</span><span class="skill-tag">httpx</span><span class="skill-tag">SQLmap</span><span class="skill-tag">Dirsearch</span><span class="skill-tag">Gobuster</span><span class="skill-tag">Frida</span><span class="skill-tag">objection</span><span class="skill-tag">MobSF</span>
           </div>
         </div>
         <div class="skill-group">
-          <div class="skill-group-title">SOC & SIEM</div>
+          <div class="skill-group-title">SOC &amp; SIEM</div>
           <div class="skill-tags">
-            <span class="skill-tag">Wazuh</span><span class="skill-tag">Splunk</span><span class="skill-tag">ELK Stack</span><span class="skill-tag">OpenSearch</span><span class="skill-tag">MITRE ATT&CK</span><span class="skill-tag">Sigma Rules</span><span class="skill-tag">Threat Intel</span>
+            <span class="skill-tag">Wazuh</span><span class="skill-tag">Splunk</span><span class="skill-tag">ELK Stack</span><span class="skill-tag">OpenSearch</span><span class="skill-tag">MITRE ATT&amp;CK</span><span class="skill-tag">Sigma Rules</span><span class="skill-tag">Threat Intel</span>
           </div>
         </div>
         <div class="skill-group">
           <div class="skill-group-title">Programming</div>
           <div class="skill-tags">
-            <span class="skill-tag">Python</span><span class="skill-tag">Bash</span><span class="skill-tag">PowerShell</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Go (basic)</span><span class="skill-tag">SQL</span><span class="skill-tag">C++</span>
+            <span class="skill-tag">Python</span><span class="skill-tag">TypeScript / JavaScript</span><span class="skill-tag">Go</span><span class="skill-tag">Bash</span><span class="skill-tag">PowerShell</span><span class="skill-tag">SQL</span><span class="skill-tag">Java (reading)</span><span class="skill-tag">C++</span>
           </div>
         </div>
       </div>
@@ -1035,8 +1081,8 @@
         <li><div><strong>AWS Certified Security – Specialty</strong> <span style="color:var(--muted); font-size:.76rem;">(In Progress)</span></div></li>
         <li><div><strong>TryHackMe:</strong> SOC Analyst Level 1–2 · Penetration Tester Path · Red Team Path · Cloud Security (AWS)</div></li>
         <li><div><strong>HackTheBox:</strong> Pro-Hacker level · Bug Bounty Hunter Path (In Progress) · Cloud Pentester (In Progress)</div></li>
-        <li><div><strong>HackerOne Bug Bounty:</strong> Active researcher – @sengtocxoen · Reputation 168 · 4 resolved reports</div></li>
-        <li><div><strong>Other Training:</strong> CIS AWS Foundations Benchmark · OWASP API Security Top 10 · Container Security</div></li>
+        <li class="print-hide"><div><strong>HackerOne Bug Bounty:</strong> Active researcher – @sengtocxoen · Reputation 168 · 4 resolved reports</div></li>
+        <li><div><strong>Other Training:</strong> CIS AWS Foundations Benchmark · OWASP API Security Top 10 · Container Security · Microsoft AI Skills Fest 2026</div></li>
         <li><div><strong>CTF Participation:</strong> LA CTF 2025 · NahamCon CTF 2025</div></li>
       </ul>
     </section>
